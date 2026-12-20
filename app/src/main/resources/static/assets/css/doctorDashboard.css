@@ -1,0 +1,17 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { min-height: 100%; font-family: Arial, sans-serif; }
+.wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+.main-content { flex: 1; padding: 24px; }
+#searchBar, #datePicker { padding: 10px; border: 1px solid #aebfcb; border-radius: 6px; }
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+#todayButton, .prescription-btn { padding: 10px 16px; border: 0; border-radius: 6px; background: #015c5d; color: white; cursor: pointer; transition: background .2s, transform .2s, filter .2s; }
+#todayButton:hover { background: #017d7e; }
+.prescription-btn:hover { transform: scale(1.03); filter: brightness(1.1); }
+#patientTable { width: 100%; border-collapse: collapse; margin-top: 20px; font-family: sans-serif; }
+#patientTable thead { background: #333d; color: white; }
+#patientTable th, #patientTable td { padding: 12px 16px; text-align: center; border-bottom: 1px solid #ddd; }
+#patientTable tbody tr:nth-child(even) { background: #f9f9f9; }
+#patientTable tbody tr:nth-child(odd) { background: #fff; }
+#patientTable tbody tr:hover { background: #e3f2f2; }
+.noPatientRecord { color: #777; font-style: italic; }
+@media (max-width: 600px) { #patientTable th, #patientTable td { padding: 8px; } .main-content { overflow-x: auto; padding: 16px; } }

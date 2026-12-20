@@ -1,0 +1,9 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; font-family: Roboto, sans-serif; }
+.wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+h2 { font: bold 48px Alegreya, Roboto, sans-serif; color: #003e3e; margin-bottom: 50px; }
+.main-content { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; background: url("../images/defineRole/index.png") center / cover no-repeat fixed; }
+button { background: #015c5d; color: white; border: 0; border-radius: 12px; padding: 10px 20px; width: 200px; margin-top: 10px; cursor: pointer; font-size: 16px; }
+button:hover { background: #a62b1f; }
+.dashboard-btn { background: #015c5d; }
+.dashboard-btn:hover { background: #003e3e; }

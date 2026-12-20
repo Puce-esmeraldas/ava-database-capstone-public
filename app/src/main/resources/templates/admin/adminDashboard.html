@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="icon" th:href="@{/assets/images/logo/logo.png}">
+  <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+  <script th:src="@{/js/render.js}" defer></script>
+  <script th:src="@{/js/util.js}" defer></script>
+  <script th:src="@{/js/components/header.js}" defer></script>
+  <script th:src="@{/js/components/footer.js}" defer></script>
+  <script type="module" th:src="@{/js/adminDashboard.js}" defer></script>
+  <script type="module" th:src="@{/js/components/doctorCard.js}" defer></script>
+</head>
+<body onload="renderContent()">
+  <div class="container">
+    <div class="wrapper">
+      <div id="header"></div>
+      <main class="main-content">
+        <input type="search" id="searchBar" placeholder="Search by doctor name" aria-label="Search by doctor name">
+        <div class="filters">
+          <label for="timeFilter">Time</label>
+          <select id="timeFilter"><option value="">All times</option><option value="AM">AM</option><option value="PM">PM</option></select>
+          <label for="specialtyFilter">Specialty</label>
+          <select id="specialtyFilter"><option value="">All specialties</option><option>Cardiologist</option><option>Dentist</option></select>
+        </div>
+        <p id="directoryStatus" role="status"></p><div id="content"></div>
+      </main>
+      <div id="footer"></div>
+    </div>
+  </div>
+  <div id="modal" class="modal" hidden>
+    <button id="closeModal" class="close" type="button" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</body>
+</html>

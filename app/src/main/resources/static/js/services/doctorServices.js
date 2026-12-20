@@ -1,0 +1,7 @@
+import { API_BASE_URL } from "../config/config.js";
+const DOCTOR_API = API_BASE_URL + "/doctor";
+const segment = value => encodeURIComponent(value || "null");
+export async function getDoctors() { try { const response = await fetch(DOCTOR_API); if (!response.ok) throw new Error("Failed to load doctors"); const data = await response.json(); return data.doctors || []; } catch (error) { console.error(error); return []; } }
+export async function deleteDoctor(id, token) { try { const response = await fetch(`${DOCTOR_API}/${segment(id)}/${segment(token)}`, { method: "DELETE" }); const data = await response.json(); return { success: response.ok, message: data.message }; } catch (error) { console.error(error); return { success: false, message: "Could not delete doctor" }; } }
+export async function saveDoctor(doctor, token) { try { const response = await fetch(`${DOCTOR_API}/${segment(token)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(doctor) }); const data = await response.json(); return { success: response.ok, message: data.message }; } catch (error) { console.error(error); return { success: false, message: "Could not save doctor" }; } }
+export async function filterDoctors(name, time, specialty) { try { const response = await fetch(`${DOCTOR_API}/filter/${segment(name)}/${segment(time)}/${segment(specialty)}`); if (!response.ok) throw new Error("Failed to filter doctors"); const data = await response.json(); return data.doctors || []; } catch (error) { console.error(error); return []; } }
